@@ -30,19 +30,35 @@
 
 ![alt text](image-2.png)
 
-3. Created a `blog-app.conf` file in `sites-available` directory and
+3. Created a `blog-app.conf` file in `sites-available` directory and created soft-link with `sites-enabled`.
 
-![alt text](image-5.png)
+![alt text](image-29.png)
 
 ![alt text](image-7.png)
 
+The `conf` file consist of upstream blocks that defines the load balancing for the API requests.
+It consist of two backend with two different domains for loadbalancing.
+Each upstream block has their own weights that determines the propotion of request they handle.
+
+![alt text](image-24.png)
+
+The http block redirects all HTTP traffic (port 80) to HTTPS (port 443) with a 301 permanent redirect.
+
+![alt text](image-25.png)
+
+The https block secures the traffic of the API requests and serves thestatic content.
+
+![alt text](image-26.png)
+
+The `nginx.conf` file was updated and the configurations were included.
+
 ![alt text](image-8.png)
 
-![alt text](image-9.png)
+`include /etc/nginx/conf.d/*.conf` includes additional configuration files from the conf.d directory.
 
-![alt text](image-10.png)
+`include /etc/nginx/sites-enabled/*` includes the configurations from the sites-enabled directory.
 
-Create a shell script inside the code directory of the file where the backend directories are present to start the two different backend in two different ports from one VM.
+Created a shell script inside the code directory of the file where the backend directories are present to start the two different backend in two different ports from one VM.
 
 ![alt text](image-11.png)
 
@@ -53,8 +69,6 @@ Create a shell script inside the code directory of the file where the backend di
 ![alt text](image-14.png)
 
 # Configure Nginx to handle both HTTP and HTTPS traffic (http redirected to https)
-
-![alt text](image-15.png)
 
 1. Created self-signed SSL certificate for the domain myapplication.com
 
@@ -72,20 +86,26 @@ Create a shell script inside the code directory of the file where the backend di
 
 ![alt text](image-20.png)
 
+5. The SSL certificate and its key's path was added to the `.conf` file.
+
+![alt text](image-28.png)
+
+The host files of the windows is used to map the hostname to IP addresses.
+
 ![alt text](image-21.png)
 
+The IP address of the VM is mapped to the domain names.
+
 ![alt text](image-22.png)
-
-![alt text](image-23.png)
-
-//
-
-![alt text](image-24.png)
-
-![alt text](image-25.png)
-
-![alt text](image-26.png)
 
 Added an api url to the .env as the request would be https and removed the hardencoded localhost url in the frontend code.
 
 ![alt text](image-27.png)
+
+The firewall-cmd was updated to add services of http and https to allow it through the firewall.
+
+![alt text](image-15.png)
+This command allowed to add http service through port 80 permanently.
+
+![alt text](image-23.png)
+This command allowed to add https service through port 443 permanently.
